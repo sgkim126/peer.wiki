@@ -4,7 +4,7 @@ The bundled composite action downloads a selected `peer` release, reviews a GitH
 The action initializes the repository when necessary with `peer init --repo`, optionally restores the review cache, and exposes separate exit codes and output paths for review and publication.
 It currently runs only on a Linux x86-64 runner.
 
-The following workflow uses `peer` 0.15.1 to load the pull request's commits, title, body, and discussions with `peer review --github`, then publish the review with `peer render --github`.
+The following workflow uses `peer` 0.16.0 to load the pull request's commits, title, body, and discussions with `peer review --github`, then publish the review with `peer render --github`.
 
 ```yaml
 name: Peer review
@@ -30,7 +30,7 @@ jobs:
       - id: peer
         uses: sgkim126/peer/.github/actions/peer-review@main
         with:
-          version: "0.15.1"
+          version: "0.16.0"
           provider: mistral
           pr-number: ${{ github.event.pull_request.number }}
           repo: ${{ github.repository }}
