@@ -34,7 +34,7 @@ The default configuration leaves `github.repo` unset.
 GitHub integration supports `github.com`.
 
 Every run reloads the pull request's commits and context, and changes to that input affect the cache keys used to reuse review results.
-A failed request or an incomplete commit list stops the review.
+The review stops if a request fails, the commit list is incomplete, or the PR's base, head, or commit count changes while loading input.
 GitHub's [pull request commits endpoint](https://docs.github.com/en/rest/pulls/pulls#list-commits-on-a-pull-request) returns at most 250 commits.
 
 Conversation comments and non-empty submitted review bodies become individual threads.
@@ -72,13 +72,13 @@ Without `--github`, GitHub rendering continues to print Markdown without authent
 
 ### Comment placement
 
-Findings and questions with a usable location in the PR's current diff are posted inline on its current head.
-Added lines use the right side of the diff and deleted lines use the left.
-If a line number matches both an added line and a deleted line, the added line takes precedence.
-A location without a line targets the changed file; unchanged lines are not used for inline comments.
-Questions require exactly one related commit matching their location.
-Recommendations, items without a usable location, and failed inline comments are collected into one conversation comment.
-Review documents also include their summary and stage details, with counts covering all findings even when some were posted inline.
+Findings and questions with a usable location are posted inline only when their location's commit uniquely resolves to the PR's current head.
+Added lines and unchanged context lines within the current diff use the right side; deleted lines are not targeted.
+A location without a line targets the changed file.
+Unusable or failed line comments are retried as file comments when the commit and file still match.
+Questions use their explicit location's commit, independently of `related_commits`.
+Recommendations, items without a usable location, and feedback that cannot be posted as a line or file comment are each posted as separate conversation comments.
+Review documents also publish a separate summary comment with stage details, with counts covering all findings even when some were posted inline.
 
 ### Duplicate prevention
 
@@ -90,15 +90,14 @@ Comments without peer fingerprints are not treated as duplicates.
 
 ### Review input filtering
 
-New conversation comments also include a hidden `<!-- peer-review:conversation:v1 -->` marker so subsequent `peer review --github` runs exclude them from review input.
-This includes comments containing summaries, collected feedback, or inline publication fallbacks.
-File and line comments do not receive this marker.
+Summary conversation comments include a hidden `<!-- peer-review:conversation:v1 -->` marker so subsequent `peer review --github` runs exclude them from review input.
+Individual feedback conversation comments, including publication fallbacks, do not receive this marker and remain included in review input, as do file and line comments.
 
 ### Publication failures
 
-Publishing exits successfully when every new item has been posted inline or collected in the conversation comment.
+Publishing exits successfully when every new item has been posted as a line, file, or conversation comment.
 If a response is lost or uncertain, peer reads the comments again before deciding whether a fallback is needed.
-If the changed-file list cannot be loaded, peer collects the feedback in a conversation comment.
+If the changed-file list cannot be loaded, peer posts the feedback as separate conversation comments.
 Failed PR/comment lookups, a PR that changes while loading positions, and unsuccessful final publication return a non-zero status.
 A later run skips items that were already published successfully.
 Existing comments are never edited or deleted; duplicate prevention covers sequential reruns, without a lock between simultaneous publishers.
