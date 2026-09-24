@@ -3,7 +3,7 @@
 ## Render review output
 
 `peer review` writes its review result as JSON to standard output.
-Pipe that document to `peer render` to produce a human-readable format; terminal output is the renderer's default unless `--github` is supplied.
+Pipe that document to `peer render` to produce a human-readable format; terminal output is the renderer's default unless `--github` or `--gitlab` is supplied.
 
 ```bash
 peer review main..HEAD
@@ -23,7 +23,8 @@ peer render --format github --repo owner/repository < review.json > review-githu
 Rendering saved JSON does not rerun the review or call a model.
 
 The GitHub format uses `--repo` or, when omitted, `github.repo` from `.peer/config.toml` to link feedback to repository files.
-The flag takes precedence, just as it does for `peer review --github`.
+The GitLab format uses `--repo` or, when omitted, `gitlab.repo` from `.peer/config.toml` to link feedback to files on GitLab.com.
+The flag takes precedence, just as it does for `peer review --github` and `peer review --gitlab`.
 Rendering with an explicit `--repo` does not read project configuration.
 The terminal and Markdown formats do not read configuration and reject `--repo`.
 
