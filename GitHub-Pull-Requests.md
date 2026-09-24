@@ -22,7 +22,8 @@ Use `--repo owner/repository` with `--github` to override `github.repo` for one 
 peer review --github 123 --repo owner/repository
 ```
 
-`--github` selects the pull request's commits and loads its title, description, conversation comments, submitted review bodies, and inline comment threads, including bot comments.
+`--github` selects the pull request's commits and loads its title, description, conversation comments, submitted review bodies, inline comment threads, and native commit comments, including bot comments.
+Native commit comments are loaded for each PR commit from the target repository and, when identified and different, the source repository.
 Conversation comments with a standalone `<!-- peer-review:conversation:v1 -->` marker are excluded from review input.
 Older peer comments containing only duplicate-prevention fingerprints remain included, as do inline threads and submitted review bodies.
 `--github` cannot be combined with a positional target, `--title`, `--body-file`, or `--comments-file`.
@@ -34,13 +35,17 @@ The default configuration leaves `github.repo` unset.
 GitHub integration supports `github.com`.
 
 Every run reloads the pull request's commits and context, and changes to that input affect the cache keys used to reuse review results.
-The review stops if a request fails, the commit list is incomplete, or the PR's base, head, or commit count changes while loading input.
+The review stops if requests for PR metadata, commit lists, or comments fail, the commit list is incomplete, or the PR's base, head, source repository, or commit count changes while loading input.
+Unavailable commit diffs leave native commit comments included without resolved line coordinates.
+For private repositories, resolving these coordinates requires `Contents: read` permission for the [Get a commit endpoint](https://docs.github.com/en/rest/commits/commits#get-a-commit).
 GitHub's [pull request commits endpoint](https://docs.github.com/en/rest/pulls/pulls#list-commits-on-a-pull-request) returns at most 250 commits.
 
 Conversation comments and non-empty submitted review bodies become individual threads.
 Inline comments retain their reply threads, including discussions on outdated code.
 Threads retain the root comment's commit and file; right-side line locations use the matching current or original commit.
 Left-side locations retain the file path without a line because the review context format does not identify diff sides.
+Native commit comments become individual threads; their patch positions resolve to lines in the commented commit when possible.
+Native comments on deleted lines retain the old file path without a commit or line.
 Missing authors are recorded as `unknown`.
 
 See [Reviewing changes](https://github.com/sgkim126/peer/wiki/Reviewing-Changes) for commit restrictions and how to answer knowledge questions before rerunning a review.
