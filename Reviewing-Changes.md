@@ -50,7 +50,7 @@ A blocked, failed, or exhausted per-commit stage does not stop the remaining per
 
 `peer` uses the models and providers supported by Pi.
 A review can incorporate its title, body, and existing comment threads so that feedback is grounded in the discussion surrounding the change.
-Results can be rendered for a terminal, as JSON or Markdown, or with GitHub links.
+Results can be rendered for a terminal, as JSON or Markdown, or with GitHub or GitLab links.
 The rendered result also reports stage status, token usage, and estimated model cost.
 
 ## Review limitations
