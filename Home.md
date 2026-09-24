@@ -4,7 +4,7 @@
 Its primary purpose is to use code review to preserve development context that would otherwise go unrecorded and be lost.
 Reviews surface the intent, constraints, rationale, and tradeoffs behind a change so developers can record them for future development and maintenance.
 
-These guides cover review workflows, configuration, GitHub integration, and maintenance.
+These guides cover review workflows, configuration, GitHub and GitLab integration, and maintenance.
 
 ## Get started
 
@@ -17,6 +17,7 @@ These guides cover review workflows, configuration, GitHub integration, and main
 - [Reviewing changes](https://github.com/sgkim126/peer/wiki/Reviewing-Changes): Review stages, supported targets, review context, and answering questions.
 - [Configuration](https://github.com/sgkim126/peer/wiki/Configuration): Providers, authentication, defaults, and per-review overrides.
 - [GitHub pull requests](https://github.com/sgkim126/peer/wiki/GitHub-Pull-Requests): Load PR context and publish review comments.
+- [GitLab merge requests](https://github.com/sgkim126/peer/wiki/GitLab-Merge-Requests): Load MR context and publish review comments.
 - [Output and exit status](https://github.com/sgkim126/peer/wiki/Output-and-Exit-Status): Render JSON results and interpret review exit codes.
 - [GitHub Actions](https://github.com/sgkim126/peer/wiki/GitHub-Actions): Automate reviews with the bundled action.
 
