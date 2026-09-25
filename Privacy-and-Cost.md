@@ -16,7 +16,7 @@ See [Reviewing changes](https://github.com/sgkim126/peer/wiki/Reviewing-Changes)
 Review JSON represents each stage's `usage` and the final result's `usage` as arrays, with one entry per provider and model.
 Each entry includes `provider`, `model`, `input_tokens`, `output_tokens`, `cache_read_tokens`, `cache_write_tokens`, and `cost_usd`.
 The final array combines stage and shared context usage by provider and model.
-Terminal, Markdown, and GitHub output show the same models and their usage.
+Terminal, Markdown, GitHub, and GitLab output show the same models and their usage.
 `peer render` accepts this array format; the previous object format is no longer supported.
 
 ## Cost estimates
