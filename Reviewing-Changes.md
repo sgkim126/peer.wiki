@@ -103,12 +103,13 @@ Every thread contains comments and may identify a commit and source location.
 The `commit` and `location` fields are optional.
 Each comment must contain an `author` and a `body`.
 
-To load a pull request's commits and context directly, see [GitHub pull requests](https://github.com/sgkim126/peer/wiki/GitHub-Pull-Requests).
+To load a pull request's or merge request's commits and context directly, see [GitHub pull requests](https://github.com/sgkim126/peer/wiki/GitHub-Pull-Requests) or [GitLab merge requests](https://github.com/sgkim126/peer/wiki/GitLab-Merge-Requests).
 
 ## Answer knowledge questions
 
 Knowledge questions are normal successful review feedback.
 When using `--github`, answer one by adding the answer to a human-authored pull-request comment or to the pull-request description, then run the review again with `--github` to load the updated discussion.
+When using `--gitlab`, add the answer to the merge-request description or a human-authored discussion comment, then rerun the review with `--gitlab`.
 The comment may optionally quote the question for context, but it must contain the answer.
 For a local review target, update the files passed through `--body-file` or `--comments-file` and supply them again on the next run.
 The knowledge stage is instructed to use answers in the supplied context rather than ask questions that have already been answered.
@@ -118,4 +119,5 @@ The knowledge stage is instructed to use answers in the supplied context rather 
 Blocking clarification questions and their reasons appear in the failed stage's details.
 `peer review` exits with a non-zero status and does not wait for an interactive answer.
 When using `--github`, add the missing information to the pull-request description or a human-authored comment, then rerun the same review command.
+When using `--gitlab`, add the missing information to the merge-request description or a human-authored discussion comment, then rerun the same review command.
 For a local review target, add the information to the files supplied through `--body-file` or `--comments-file`, then rerun the review with those files.
