@@ -1,5 +1,7 @@
 # GitHub pull requests
 
+For a comparison of service APIs and `peer` behavior, see [GitHub and GitLab differences](https://github.com/sgkim126/peer/wiki/GitHub-and-GitLab-Differences).
+
 ## Read a pull request
 
 To read a GitHub pull request directly, set its repository in `.peer/config.toml`:
