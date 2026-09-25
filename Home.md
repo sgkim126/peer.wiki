@@ -18,6 +18,7 @@ These guides cover review workflows, configuration, GitHub and GitLab integratio
 - [Configuration](https://github.com/sgkim126/peer/wiki/Configuration): Providers, authentication, defaults, and per-review overrides.
 - [GitHub pull requests](https://github.com/sgkim126/peer/wiki/GitHub-Pull-Requests): Load PR context and publish review comments.
 - [GitLab merge requests](https://github.com/sgkim126/peer/wiki/GitLab-Merge-Requests): Load MR context and publish review comments.
+- [GitHub and GitLab differences](https://github.com/sgkim126/peer/wiki/GitHub-and-GitLab-Differences): Compare service APIs and how they affect review input, comment placement, and publication behavior.
 - [Output and exit status](https://github.com/sgkim126/peer/wiki/Output-and-Exit-Status): Render JSON results and interpret review exit codes.
 - [GitHub Actions](https://github.com/sgkim126/peer/wiki/GitHub-Actions): Automate reviews with the bundled action.
 
