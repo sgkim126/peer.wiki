@@ -66,4 +66,4 @@ peer review main..HEAD --provider anthropic --model claude-sonnet-5
 ```
 
 See [`resources/default_config.toml`](https://github.com/sgkim126/peer/blob/main/resources/default_config.toml) for every configuration field.
-For repository selection and GitHub authentication, see [GitHub pull requests](https://github.com/sgkim126/peer/wiki/GitHub-Pull-Requests).
+For repository selection and authentication, see [GitHub pull requests](https://github.com/sgkim126/peer/wiki/GitHub-Pull-Requests) or [GitLab merge requests](https://github.com/sgkim126/peer/wiki/GitLab-Merge-Requests).
