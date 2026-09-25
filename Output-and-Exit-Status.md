@@ -29,6 +29,7 @@ Rendering with an explicit `--repo` does not read project configuration.
 The terminal and Markdown formats do not read configuration and reject `--repo`.
 
 To publish the rendered review as pull request comments, see [GitHub pull requests](https://github.com/sgkim126/peer/wiki/GitHub-Pull-Requests#publish-a-review).
+To publish it as merge request discussions and a summary note, see [GitLab merge requests](https://github.com/sgkim126/peer/wiki/GitLab-Merge-Requests#publish-a-review).
 
 ## Review results
 
