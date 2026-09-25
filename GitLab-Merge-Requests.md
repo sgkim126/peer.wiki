@@ -1,5 +1,7 @@
 # GitLab merge requests
 
+For a comparison of service APIs and `peer` behavior, see [GitHub and GitLab differences](https://github.com/sgkim126/peer/wiki/GitHub-and-GitLab-Differences).
+
 ## Read a merge request
 
 To read a GitLab merge request directly, set its target project in `.peer/config.toml`:
