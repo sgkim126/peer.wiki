@@ -38,12 +38,25 @@ See [Cache management](https://github.com/sgkim126/peer/wiki/Cache-Management) f
 ## Initialize configuration
 
 Run `peer init` from the repository root to create the default configuration at `.peer/config.toml`.
-Pass `--provider`, `--model`, or `--repo` to set `llm.default_provider`, `llm.default_model`, or `github.repo` in the generated configuration.
-Each option is independent; omitted options keep the defaults.
+Pass `--provider` or `--model` to set `llm.default_provider` or `llm.default_model` in the generated configuration.
+Use `--repo` to set the repository for the selected service; it sets `github.repo` by default.
+These options can be used independently; omitted options keep the defaults.
 
 ```bash
 peer init --provider openai --model gpt-5.6-terra --repo owner/repository
 ```
+
+To select GitHub explicitly or configure GitLab instead, use one of these initialization commands:
+
+```bash
+peer init --github --repo owner/repository
+peer init --gitlab --repo group/subgroup/project
+```
+
+`--github` sets `github.repo`, while `--gitlab` sets `gitlab.repo` and supports nested subgroup paths.
+Each selector requires `--repo`, and they cannot be used together.
+Only the selected service's repository is set; without `--repo`, both repository settings remain unset.
+`peer init` refuses to overwrite an existing `.peer` directory, so edit `.peer/config.toml` directly for an already initialized repository.
 
 The configuration selects the default provider and model and limits the number of commits and model iterations.
 Set `max_iterations` in `[stages.review_context]`, `[stages.knowledge]`, `[stages.quality]`, or `[stages.security]` to override the iteration limit for that stage.
