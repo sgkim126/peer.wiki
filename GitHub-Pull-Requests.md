@@ -6,6 +6,13 @@ For a comparison of service APIs and `peer` behavior, see [GitHub and GitLab dif
 
 To read a GitHub pull request directly, set its repository in `.peer/config.toml`:
 
+```bash
+peer init --github --repo owner/repository
+```
+
+`--github` is optional for `peer init`; `--repo` alone also sets `github.repo`.
+For an already initialized repository, set the repository in `.peer/config.toml`:
+
 ```toml
 [github]
 repo = "owner/repository"
