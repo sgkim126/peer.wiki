@@ -10,6 +10,7 @@ For commands and setup, see [GitHub pull requests](https://github.com/sgkim126/p
 | Setting | GitHub | GitLab |
 | --- | --- | --- |
 | Repository path accepted by `peer` | `owner/repository` | `group/project` or `group/subgroup/project` |
+| Initialization command | `peer init --github --repo owner/repository` | `peer init --gitlab --repo group/subgroup/project` |
 | Review selector | `--github <PR_NUMBER>` | `--gitlab <MR_IID>` |
 | Default repository | `github.repo` | `gitlab.repo` |
 | Token environment variable | `GITHUB_TOKEN` | `GITLAB_TOKEN` |
@@ -22,7 +23,9 @@ GitLab review JSON also retains numeric project IDs from the API so publication 
 Both integrations require a token for remote input and publication, including for public repositories.
 Rendering saved JSON without a publication flag needs no token or network access.
 The CLI currently only supports `github.com` and `gitlab.com`; self-hosted instances are not supported yet.
-`peer init --repo` configures GitHub only, so GitLab users set `gitlab.repo` separately or pass `--repo` to the review or renderer.
+`peer init --repo` defaults to GitHub; `--github` makes that choice explicit, while `--gitlab` sets `gitlab.repo` instead.
+The initialization selectors each require `--repo` and cannot be used together.
+For an already initialized repository, edit `.peer/config.toml` or pass `--repo` to the review or renderer.
 
 ## How discussions become review context
 
