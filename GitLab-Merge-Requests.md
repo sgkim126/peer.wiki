@@ -6,6 +6,12 @@ For a comparison of service APIs and `peer` behavior, see [GitHub and GitLab dif
 
 To read a GitLab merge request directly, set its target project in `.peer/config.toml`:
 
+```bash
+peer init --gitlab --repo group/subgroup/project
+```
+
+For an already initialized repository, set the target project in `.peer/config.toml`:
+
 ```toml
 [gitlab]
 repo = "group/subgroup/project"
@@ -27,7 +33,7 @@ peer review --gitlab 123 --repo group/subgroup/project
 
 Repository paths support nested subgroups and must identify the target project, including for merge requests from forks.
 Use a namespace/project path, not a URL or numeric project ID.
-`peer init --repo` sets `github.repo`; configure `gitlab.repo` separately or use the review's `--repo` option.
+Include `--gitlab` when initializing for GitLab; `peer init --repo` without a selector sets `github.repo`.
 
 `--gitlab` selects the merge request's commits and loads its title, description, and discussion threads, including replies and bot comments.
 Native commit discussions are loaded for each MR commit from the target project and, when identified and different, the source project.
