@@ -24,6 +24,7 @@ These guides cover review workflows, configuration, GitHub and GitLab integratio
 
 ## Operations and development
 
+- [Why peer uses Pi](https://github.com/sgkim126/peer/wiki/Why-Pi): Why `peer` became a dedicated review tool, adopted Pi, and retained its Rust tools.
 - [Privacy and cost](https://github.com/sgkim126/peer/wiki/Privacy-and-Cost): Understand model inputs, usage records, and estimated costs.
 - [Cache management](https://github.com/sgkim126/peer/wiki/Cache-Management): Reuse results, resume stages, and prune cached data.
 - [Development](https://github.com/sgkim126/peer/wiki/Development): Build from source and run development checks.
