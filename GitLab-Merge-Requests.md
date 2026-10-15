@@ -2,6 +2,29 @@
 
 For a comparison of service APIs and `peer` behavior, see [GitHub and GitLab differences](https://github.com/sgkim126/peer/wiki/GitHub-and-GitLab-Differences).
 
+## Requirements and authentication
+
+GitLab CLI (`glab`) must be installed and available on `PATH` for `peer init --gitlab`, `peer review --gitlab`, and `peer render --gitlab`.
+`peer` checks availability with `glab --version`; supplying a token does not remove this requirement.
+
+For merge request input and publication, authenticate `glab` for `gitlab.com` before running `peer`:
+
+```bash
+glab --version
+glab auth login --hostname gitlab.com
+glab auth status --hostname gitlab.com
+```
+
+`peer` delegates authentication to `glab`, which can use saved login credentials or a token supplied through `GITLAB_TOKEN`.
+For example, in CI you can set `GITLAB_TOKEN` instead of logging in interactively:
+
+```bash
+export GITLAB_TOKEN="..."
+```
+
+Authentication is required for remote input and publication, including for public projects.
+`peer init --gitlab` only checks CLI availability and does not require authentication.
+
 ## Read a merge request
 
 To read a GitLab merge request directly, set its target project in `.peer/config.toml`:
@@ -17,11 +40,10 @@ For an already initialized repository, set the target project in `.peer/config.t
 repo = "group/subgroup/project"
 ```
 
-Then provide a token with read access to the project's API through `GITLAB_TOKEN` and pass the merge request's project-local number (IID):
+Use credentials with read access to the project's API and pass the merge request's project-local number (IID):
 For standard access token scopes, use `read_api` or `api`; see [GitLab's access token scopes](https://docs.gitlab.com/security/tokens/access_token_scopes/).
 
 ```bash
-export GITLAB_TOKEN="..."
 peer review --gitlab 123
 ```
 
@@ -45,8 +67,8 @@ Comments containing only duplicate-prevention fingerprints remain included, as d
 The merge request's commits, diff base, and their history must be available in the local Git repository; the command does not fetch or check out the merge request.
 The local Git history determines commit order, and the API commit list must match the complete range from the MR's diff base to its head.
 The usual commit limit and merge-commit restrictions apply.
-GitLab input requires both a project from `--repo` or configuration and a non-empty token, including for public projects.
-Reviewing a local revision or commit range does not require GitLab configuration or a token.
+GitLab input requires both a project from `--repo` or configuration and authenticated `glab` access.
+Reviewing a local revision or commit range does not require `glab`, GitLab configuration, or GitLab authentication.
 The default configuration leaves `gitlab.repo` unset.
 GitLab integration supports GitLab.com only.
 
@@ -87,13 +109,13 @@ When `gitlab.repo` is configured, the flag can be omitted:
 peer render --gitlab 123 < review.json
 ```
 
-Publishing requires a `GITLAB_TOKEN` with API write access and permission to create discussions and notes in the target project.
+Publishing requires `glab` with credentials that have API write access and permission to create discussions and notes in the target project.
 For standard access token scopes, use `api`; `read_api` does not grant write access.
 See [GitLab's access token scopes](https://docs.gitlab.com/security/tokens/access_token_scopes/).
 It does not require a local checkout, and an explicit `--repo` also removes the need for `.peer` configuration.
 Only `--format gitlab` can be combined with `--gitlab`, and `--github` cannot be supplied alongside it.
 The command prints the number of posted comments and their URLs; warnings and errors go to stderr.
-Without `--gitlab`, GitLab rendering prints Markdown with GitLab links without authentication or network access:
+Without `--gitlab`, GitLab rendering prints Markdown with GitLab links without `glab`, authentication, or network access:
 
 ```bash
 peer render --format gitlab --repo group/subgroup/project < review.json

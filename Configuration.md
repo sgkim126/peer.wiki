@@ -55,6 +55,8 @@ peer init --gitlab --repo group/subgroup/project
 
 `--github` sets `github.repo`, while `--gitlab` sets `gitlab.repo` and supports nested subgroup paths.
 Each selector requires `--repo`, and they cannot be used together.
+An explicit `--github` requires GitHub CLI (`gh`) on `PATH`; `--gitlab` requires GitLab CLI (`glab`).
+Initialization checks CLI availability without requiring authentication; `peer init --repo` alone does not require either CLI.
 Only the selected service's repository is set; without `--repo`, both repository settings remain unset.
 `peer init` refuses to overwrite an existing `.peer` directory, so edit `.peer/config.toml` directly for an already initialized repository.
 

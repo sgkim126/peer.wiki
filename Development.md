@@ -7,8 +7,12 @@
 | Rust and Cargo | 1.96.0 or later | Build and check the Rust code. |
 | Node.js | 22.19.0 or later | Run Pi and the TypeScript tests invoked by `cargo test`. |
 | Git | 2.30.0 or later | Run repository operations and tests that create Git repositories. |
+| GitHub CLI (`gh`) | Available on `PATH` when using `--github` | Initialize GitHub configuration, read pull requests, and publish reviews. |
+| GitLab CLI (`glab`) | Available on `PATH` when using `--gitlab` | Initialize GitLab configuration, read merge requests, and publish reviews. |
 
 See the [README requirements and installation](https://github.com/sgkim126/peer/blob/main/README.md#requirements-and-installation) for runtime requirements and installation instructions.
+Remote review input and publication use the corresponding CLI's authentication, even when credentials are supplied through environment variables.
+See [GitHub pull requests](https://github.com/sgkim126/peer/wiki/GitHub-Pull-Requests#requirements-and-authentication) and [GitLab merge requests](https://github.com/sgkim126/peer/wiki/GitLab-Merge-Requests#requirements-and-authentication) for setup.
 
 ## System Git
 

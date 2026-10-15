@@ -2,6 +2,29 @@
 
 For a comparison of service APIs and `peer` behavior, see [GitHub and GitLab differences](https://github.com/sgkim126/peer/wiki/GitHub-and-GitLab-Differences).
 
+## Requirements and authentication
+
+GitHub CLI (`gh`) must be installed and available on `PATH` for `peer init --github`, `peer review --github`, and `peer render --github`.
+`peer` checks availability with `gh --version`; supplying a token does not remove this requirement.
+
+For pull request input and publication, authenticate `gh` for `github.com` before running `peer`:
+
+```bash
+gh --version
+gh auth login --hostname github.com
+gh auth status --hostname github.com
+```
+
+`peer` delegates authentication to `gh`, which can use saved login credentials or a token supplied through `GH_TOKEN` or `GITHUB_TOKEN`.
+For example, in CI you can set `GITHUB_TOKEN` instead of logging in interactively:
+
+```bash
+export GITHUB_TOKEN="..."
+```
+
+Authentication is required for remote input and publication, including for public repositories.
+`peer init --github` only checks CLI availability and does not require authentication.
+
 ## Read a pull request
 
 To read a GitHub pull request directly, set its repository in `.peer/config.toml`:
@@ -18,10 +41,9 @@ For an already initialized repository, set the repository in `.peer/config.toml`
 repo = "owner/repository"
 ```
 
-Then provide a token with read access to the repository's pull requests through `GITHUB_TOKEN` and pass the pull request number:
+Use credentials with read access to the repository's pull requests and pass the pull request number:
 
 ```bash
-export GITHUB_TOKEN="..."
 peer review --github 123
 ```
 
@@ -38,8 +60,8 @@ Older peer comments containing only duplicate-prevention fingerprints remain inc
 `--github` cannot be combined with a positional target, `--title`, `--body-file`, or `--comments-file`.
 The pull request's commits and their history must be available in the local Git repository; the command does not fetch or check out the pull request.
 The usual commit limit and merge-commit restrictions apply.
-GitHub input requires both a repository from `--repo` or configuration and a non-empty token, including for public repositories.
-Reviewing a local revision or commit range does not require GitHub configuration or a token.
+GitHub input requires both a repository from `--repo` or configuration and authenticated `gh` access.
+Reviewing a local revision or commit range does not require `gh`, GitHub configuration, or GitHub authentication.
 The default configuration leaves `github.repo` unset.
 GitHub integration supports `github.com`.
 
@@ -78,11 +100,11 @@ When `github.repo` is configured, the flag can be omitted:
 peer render --github 123 < review.json
 ```
 
-Publishing requires a `GITHUB_TOKEN` with pull request write permission.
+Publishing requires `gh` with credentials that have pull request write permission.
 It does not require a local checkout, and an explicit `--repo` also removes the need for `.peer` configuration.
 Explicit `--format terminal` or `--format markdown` cannot be combined with `--github`.
 The command prints the number of posted comments and their URLs; warnings and errors go to stderr.
-Without `--github`, GitHub rendering continues to print Markdown without authentication.
+Without `--github`, GitHub rendering continues to print Markdown without `gh`, authentication, or network access.
 
 ### Comment placement
 

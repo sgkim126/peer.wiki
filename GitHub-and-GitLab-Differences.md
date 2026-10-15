@@ -13,18 +13,21 @@ For commands and setup, see [GitHub pull requests](https://github.com/sgkim126/p
 | Initialization command | `peer init --github --repo owner/repository` | `peer init --gitlab --repo group/subgroup/project` |
 | Review selector | `--github <PR_NUMBER>` | `--gitlab <MR_IID>` |
 | Default repository | `github.repo` | `gitlab.repo` |
-| Token environment variable | `GITHUB_TOKEN` | `GITLAB_TOKEN` |
-| Authentication header sent by `peer` | `Authorization: Bearer <token>` | `PRIVATE-TOKEN: <token>` |
+| Required CLI on `PATH` | GitHub CLI (`gh`) when using `--github` | GitLab CLI (`glab`) when using `--gitlab` |
+| Authentication | Managed by `gh`, using saved login credentials or token environment variables | Managed by `glab`, using saved login credentials or token environment variables |
+| Token environment variable examples | `GH_TOKEN`, `GITHUB_TOKEN` | `GITLAB_TOKEN` |
 
 The repository identifies the target of the PR or MR, including when the source branch is in a fork.
 GitLab's nested namespaces account for its longer project paths; `--repo` accepts a path rather than a numeric project ID or full URL.
 GitLab review JSON also retains numeric project IDs from the API so publication can check the reviewed project identity.
 
-Both integrations require a token for remote input and publication, including for public repositories.
-Rendering saved JSON without a publication flag needs no token or network access.
+Both integrations require the corresponding CLI and authenticated access for remote input and publication, including for public repositories.
+Supplying a token does not remove the CLI requirement.
+Rendering saved JSON without a publication flag needs neither CLI, service authentication, nor network access.
 The CLI currently only supports `github.com` and `gitlab.com`; self-hosted instances are not supported yet.
 `peer init --repo` defaults to GitHub; `--github` makes that choice explicit, while `--gitlab` sets `gitlab.repo` instead.
 The initialization selectors each require `--repo` and cannot be used together.
+An explicit `peer init --github` or `peer init --gitlab` checks the corresponding CLI's availability without requiring authentication; `peer init --repo` alone does not require either CLI.
 For an already initialized repository, edit `.peer/config.toml` or pass `--repo` to the review or renderer.
 
 ## How discussions become review context
